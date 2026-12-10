@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "8632e74fe3d0512093d6",
   "position": {
-    "x": 24,
-    "y": 16,
-    "z": 184,
+    "x": 28,
+    "y": 24,
+    "z": 268,
     "width": 1224,
-    "height": 88,
-    "tabOrder": 184
+    "height": 100,
+    "tabOrder": 268
   },
   "visual": {
     "visualType": "textbox",
@@ -21,9 +21,9 @@
                   {
                     "value": "Departamentos y modalidades",
                     "textStyle": {
-                      "fontSize": "26pt",
+                      "fontSize": "30pt",
                       "fontWeight": "bold",
-                      "color": "#154B56"
+                      "color": "#FFFFFF"
                     }
                   }
                 ]
@@ -34,12 +34,45 @@
                     "value": "El departamento corresponde al registro de la entidad. Selecciona una barra para explorar el corte.",
                     "textStyle": {
                       "fontSize": "11pt",
-                      "color": "#365664"
+                      "color": "#D5E7DE"
                     }
                   }
                 ]
               }
             ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#173D35'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
           }
         }
       ]

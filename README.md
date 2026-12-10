@@ -8,6 +8,8 @@ Airflow orquesta la extracción y reconciliación de contratos. PostgreSQL conse
 
 ![Panel de resumen de ContractScope en Power BI](dashboard/preview.jpg)
 
+[Vista por departamentos y modalidades](docs/territorio.png) · [Referencia de análisis de compras de Microsoft](https://learn.microsoft.com/en-us/power-bi/create-reports/sample-procurement)
+
 ## Resultados del corte
 
 | Indicador | Resultado |

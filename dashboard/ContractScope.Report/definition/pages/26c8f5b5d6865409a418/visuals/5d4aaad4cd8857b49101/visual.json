@@ -1,0 +1,32 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "5d4aaad4cd8857b49101",
+  "position": {
+    "x": 1168,
+    "y": 42,
+    "z": 1588,
+    "width": 62,
+    "height": 62,
+    "tabOrder": 1588
+  },
+  "visual": {
+    "visualType": "image",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "imageUrl": {
+              "expr": {
+                "ResourcePackageItem": {
+                  "PackageName": "RegisteredResources",
+                  "PackageType": 1,
+                  "ItemName": "procurement-seal2026121002.png"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

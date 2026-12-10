@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "b724679a4cfc5782b874",
   "position": {
-    "x": 690,
-    "y": 112,
-    "z": 1810,
-    "width": 560,
-    "height": 560,
-    "tabOrder": 1810
+    "x": 652,
+    "y": 144,
+    "z": 2092,
+    "width": 600,
+    "height": 588,
+    "tabOrder": 2092
   },
   "visual": {
     "visualType": "tableEx",
@@ -82,6 +82,37 @@
       }
     },
     "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
       "title": [
         {
           "properties": {
@@ -96,6 +127,24 @@
               "expr": {
                 "Literal": {
                   "Value": "'Importes y volumen'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#173D35'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
                 }
               }
             }

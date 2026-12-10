@@ -3,6 +3,32 @@
   "name": "03eecbd250765be186ea",
   "displayName": "Departamentos y modalidades",
   "displayOption": "FitToPage",
-  "height": 720,
-  "width": 1280
+  "height": 760,
+  "width": 1280,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#EDF1E7'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
 }

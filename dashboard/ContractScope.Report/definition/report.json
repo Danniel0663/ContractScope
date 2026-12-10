@@ -11,6 +11,19 @@
       }
     }
   },
+  "resourcePackages": [
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "procurement-seal2026121002.png",
+          "path": "procurement-seal2026121002.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
   "settings": {
     "defaultFilterActionIsDataFilter": true
   }

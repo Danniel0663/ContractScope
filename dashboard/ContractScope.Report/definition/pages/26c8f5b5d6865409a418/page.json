@@ -3,6 +3,32 @@
   "name": "26c8f5b5d6865409a418",
   "displayName": "Entidades",
   "displayOption": "FitToPage",
-  "height": 720,
-  "width": 1280
+  "height": 760,
+  "width": 1280,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#EDF1E7'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
 }

@@ -103,6 +103,58 @@ def expression(value: str) -> dict:
     return {"expr": {"Literal": {"Value": value}}}
 
 
+INK = "#173D35"
+PAPER = "#EDF1E7"
+ACCENT = "#236D5D"
+HIGHLIGHT = "#F7E2AF"
+BRAND_MARK = "procurement-seal2026121002.png"
+HEADER_TEXT = "#D5E7DE"
+
+
+def color(value):
+    return {"solid": {"color": expression(f"'{value}'")}}
+
+
+def properties(**values):
+    return [{"properties": values}]
+
+
+def format_visual(visual, label, kind, heading):
+    if heading:
+        title, description = heading
+        visual["objects"] = {"general": properties(paragraphs=[
+            {"textRuns": [{"value": title, "textStyle": {
+                "fontSize": "30pt", "fontWeight": "bold", "color": "#FFFFFF",
+            }}]},
+            {"textRuns": [{"value": description, "textStyle": {
+                "fontSize": "11pt", "color": HEADER_TEXT,
+            }}]},
+        ])}
+        visual["visualContainerObjects"] = {
+            "background": properties(show=expression("true"), color=color(INK), transparency=expression("0D")),
+        }
+        return
+
+    label = label.replace("'", "''")
+    visual["visualContainerObjects"] = {
+        "background": properties(show=expression("true"), color=color("#FFFFFF"), transparency=expression("0D")),
+        "title": properties(show=expression("true"), text=expression(f"'{label}'"),
+                            fontColor=color(INK), fontSize=expression("12D")),
+    }
+    if kind == "card":
+        primary = label in {"Ventas netas", "Valor contratado (COP)"}
+        if primary:
+            visual["visualContainerObjects"]["background"][0]["properties"]["color"] = color(HIGHLIGHT)
+        visual["objects"] = {
+            "labels": properties(color=color(INK), fontSize=expression("28D")),
+            "categoryLabels": properties(show=expression("false")),
+        }
+    elif kind in {"barChart", "columnChart"}:
+        visual["objects"] = {"dataPoint": properties(defaultColor=color(ACCENT))}
+    elif kind == "lineChart":
+        visual["objects"] = {"dataPoint": properties(defaultColor=color(ACCENT))}
+
+
 def add_visual(page_path, label, kind, bounds, roles=None, *, sort=None, heading=None):
     short_id = uuid5(NAMESPACE_URL, f"{page_path.name}/{label}").hex[:20]
     x, y, width, height = bounds
@@ -123,17 +175,12 @@ def add_visual(page_path, label, kind, bounds, roles=None, *, sort=None, heading
     if sort:
         field, direction = sort
         visual["query"]["sortDefinition"] = {"sort": [{"field": source_ref(*field), "direction": direction}]}
-    if heading:
-        title, description = heading
-        visual["objects"] = {"general": [{"properties": {"paragraphs": [
-            {"textRuns": [{"value": title, "textStyle": {"fontSize": "26pt", "fontWeight": "bold", "color": "#154B56"}}]},
-            {"textRuns": [{"value": description, "textStyle": {"fontSize": "11pt", "color": "#365664"}}]},
-        ]}}]}
-    elif kind != "card":
-        escaped_label = label.replace("'", "''")
-        visual["visualContainerObjects"] = {"title": [{"properties": {
-            "show": expression("true"), "text": expression(f"'{escaped_label}'"),
-        }}]}
+    if kind == "image":
+        visual["objects"] = {"general": properties(imageUrl={"expr": {"ResourcePackageItem": {
+            "PackageName": "RegisteredResources", "PackageType": 1, "ItemName": BRAND_MARK,
+        }}})}
+    else:
+        format_visual(visual, label, kind, heading)
     save_json(page_path / "visuals" / short_id / "visual.json",
               envelope("item/report/definition/visualContainer/2.0.0", document))
 
@@ -155,7 +202,12 @@ def build_report(snapshot):
             "name": "CY25SU12", "type": "SharedResources",
             "reportVersionAtImport": {"visual": "2.5.0", "report": "3.1.0", "page": "2.3.0"},
         }},
+        "resourcePackages": [{
+            "name": "RegisteredResources", "type": "RegisteredResources",
+            "items": [{"name": BRAND_MARK, "path": BRAND_MARK, "type": "Image"}],
+        }],
         "settings": {"defaultFilterActionIsDataFilter": True},
+
     }))
 
 
@@ -167,48 +219,53 @@ def build_report(snapshot):
     }))
     for page_id, label in zip(ids, labels, strict=True):
         save_json(root / page_id / "page.json", envelope("item/report/definition/page/2.0.0", {
-            "name": page_id, "displayName": label, "displayOption": "FitToPage", "height": 720, "width": 1280,
+            "name": page_id, "displayName": label, "displayOption": "FitToPage", "height": 760, "width": 1280,
+            "objects": {"background": properties(color=color(PAPER), transparency=expression("0D"))},
         }))
 
     summary, regions, entities = [root / page_id for page_id in ids]
     period = f"{snapshot['start_on']} a {snapshot['last_signature']}"
-    add_visual(summary, "Encabezado", "textbox", (24, 16, 1224, 88), heading=(
-        "ContractScope | Contratación pública",
-        f"SECOP II · Firmas registradas del {period} · Montos informados en COP.",
+    add_visual(summary, "Encabezado", "textbox", (28, 24, 1224, 100), heading=(
+        "Contratación pública en Colombia",
+        f"ContractScope  /  SECOP II  /  Firmas del {period}  /  Montos en pesos colombianos.",
     ))
-    for index, label in enumerate(MEASURES["Contratación"]):
-        add_visual(summary, label, "card", (24 + 313 * index, 112, 286, 122),
+    for index, label in enumerate(("Valor contratado (COP)", "Contratos firmados", "Valor pagado informado (COP)",
+                                   "Contratos con cuantía registrada")):
+        add_visual(summary, label, "card", (28, 144 + 149 * index, 305, 141),
                    {"Values": [("Contratación", label, "Measure")]})
     count = ("Contratación", "Contratos firmados", "Measure")
     amount = ("Contratación", "Valor contratado (COP)", "Measure")
     month = ("Contratación", "Mes", "Column")
     department = ("Contratación", "Departamento", "Column")
     modality = ("Contratación", "Modalidad", "Column")
-    add_visual(summary, "Valor contratado por mes", "columnChart", (24, 250, 612, 418),
+    add_visual(summary, "Valor contratado por mes", "columnChart", (353, 144, 899, 337),
                {"Category": [month], "Y": [amount]}, sort=(month, "Ascending"))
-    add_visual(summary, "Contratos firmados por mes", "lineChart", (652, 250, 598, 418),
+    add_visual(summary, "Contratos firmados por mes", "lineChart", (353, 501, 899, 231),
                {"Category": [month], "Y": [count]}, sort=(month, "Ascending"))
 
-    add_visual(regions, "Encabezado", "textbox", (24, 16, 1224, 88), heading=(
+    add_visual(regions, "Encabezado", "textbox", (28, 24, 1224, 100), heading=(
         "Departamentos y modalidades",
         "El departamento corresponde al registro de la entidad. Selecciona una barra para explorar el corte.",
     ))
-    add_visual(regions, "Valor contratado por departamento", "barChart", (24, 112, 612, 560),
+    add_visual(regions, "Valor contratado por departamento", "barChart", (28, 144, 642, 588),
                {"Category": [department], "Y": [amount]}, sort=(amount, "Descending"))
-    add_visual(regions, "Contratos por modalidad", "barChart", (650, 112, 600, 560),
+    add_visual(regions, "Contratos por modalidad", "barChart", (690, 144, 562, 588),
                {"Category": [modality], "Y": [count]}, sort=(count, "Descending"))
 
-    add_visual(entities, "Encabezado", "textbox", (24, 16, 1224, 88), heading=(
+    add_visual(entities, "Encabezado", "textbox", (28, 24, 1224, 100), heading=(
         "Entidades contratantes",
         "Clasificación por valor de contrato reportado. Los importes describen el registro y su corte.",
     ))
     entity = ("Entidades", "Entidad", "Column")
     entity_amount = ("Entidades", "Valor por entidad (COP)", "Measure")
-    add_visual(entities, "Entidades por valor contratado", "barChart", (24, 112, 650, 560),
+    add_visual(entities, "Entidades por valor contratado", "barChart", (28, 144, 604, 588),
                {"Category": [entity], "Y": [entity_amount]}, sort=(entity_amount, "Descending"))
-    add_visual(entities, "Importes y volumen", "tableEx", (690, 112, 560, 560),
+    add_visual(entities, "Importes y volumen", "tableEx", (652, 144, 600, 588),
                {"Values": [("Entidades", name, "Column") for name in ("Contratos", "Valor del contrato COP", "Entidad")]},
                sort=(("Entidades", "Valor del contrato COP", "Column"), "Descending"))
+
+    for page_id in ids:
+        add_visual(root / page_id, "Marca del informe", "image", (1168, 42, 62, 62))
 
 
 def aggregates():
