@@ -1,0 +1,96 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "682296e312d05880b09c",
+  "position": {
+    "x": 24,
+    "y": 250,
+    "z": 2524,
+    "width": 612,
+    "height": 418,
+    "tabOrder": 2524
+  },
+  "visual": {
+    "visualType": "columnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Contratación"
+                    }
+                  },
+                  "Property": "Mes"
+                }
+              },
+              "queryRef": "Contratación.Mes",
+              "nativeQueryRef": "Mes",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Contratación"
+                    }
+                  },
+                  "Property": "Valor contratado (COP)"
+                }
+              },
+              "queryRef": "Contratación.Valor contratado (COP)",
+              "nativeQueryRef": "Valor contratado (COP)",
+              "active": true
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Contratación"
+                  }
+                },
+                "Property": "Mes"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Valor contratado por mes'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

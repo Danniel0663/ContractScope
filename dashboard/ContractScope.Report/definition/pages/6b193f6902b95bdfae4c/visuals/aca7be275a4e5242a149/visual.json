@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "aca7be275a4e5242a149",
+  "position": {
+    "x": 337,
+    "y": 112,
+    "z": 1457,
+    "width": 286,
+    "height": 122,
+    "tabOrder": 1457
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Contratación"
+                    }
+                  },
+                  "Property": "Valor contratado (COP)"
+                }
+              },
+              "queryRef": "Contratación.Valor contratado (COP)",
+              "nativeQueryRef": "Valor contratado (COP)",
+              "active": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

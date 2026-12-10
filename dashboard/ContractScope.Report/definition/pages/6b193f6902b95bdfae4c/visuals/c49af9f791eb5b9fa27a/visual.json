@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "c49af9f791eb5b9fa27a",
+  "position": {
+    "x": 24,
+    "y": 112,
+    "z": 1144,
+    "width": 286,
+    "height": 122,
+    "tabOrder": 1144
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Contratación"
+                    }
+                  },
+                  "Property": "Contratos firmados"
+                }
+              },
+              "queryRef": "Contratación.Contratos firmados",
+              "nativeQueryRef": "Contratos firmados",
+              "active": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

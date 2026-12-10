@@ -1,0 +1,96 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "d403a87fb9da59b1bf6e",
+  "position": {
+    "x": 24,
+    "y": 112,
+    "z": 1144,
+    "width": 612,
+    "height": 560,
+    "tabOrder": 1144
+  },
+  "visual": {
+    "visualType": "barChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Contratación"
+                    }
+                  },
+                  "Property": "Departamento"
+                }
+              },
+              "queryRef": "Contratación.Departamento",
+              "nativeQueryRef": "Departamento",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Contratación"
+                    }
+                  },
+                  "Property": "Valor contratado (COP)"
+                }
+              },
+              "queryRef": "Contratación.Valor contratado (COP)",
+              "nativeQueryRef": "Valor contratado (COP)",
+              "active": true
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Contratación"
+                  }
+                },
+                "Property": "Valor contratado (COP)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Valor contratado por departamento'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

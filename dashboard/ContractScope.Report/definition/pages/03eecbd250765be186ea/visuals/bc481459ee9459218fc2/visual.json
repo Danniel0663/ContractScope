@@ -1,0 +1,96 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "bc481459ee9459218fc2",
+  "position": {
+    "x": 650,
+    "y": 112,
+    "z": 1770,
+    "width": 600,
+    "height": 560,
+    "tabOrder": 1770
+  },
+  "visual": {
+    "visualType": "barChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Contratación"
+                    }
+                  },
+                  "Property": "Modalidad"
+                }
+              },
+              "queryRef": "Contratación.Modalidad",
+              "nativeQueryRef": "Modalidad",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Contratación"
+                    }
+                  },
+                  "Property": "Contratos firmados"
+                }
+              },
+              "queryRef": "Contratación.Contratos firmados",
+              "nativeQueryRef": "Contratos firmados",
+              "active": true
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Contratación"
+                  }
+                },
+                "Property": "Contratos firmados"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Contratos por modalidad'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

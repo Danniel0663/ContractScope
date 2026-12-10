@@ -1,0 +1,365 @@
+{
+  "source": "https://www.datos.gov.co/Gastos-Gubernamentales/SECOP-II-Contratos-Electr-nicos/jbjy-vk9h",
+  "source_attribution": "Agencia Nacional de Contratación Pública - Colombia Compra Eficiente",
+  "data_license": "CC BY-SA 4.0",
+  "snapshot": {
+    "singleton": true,
+    "start_on": "2026-07-01",
+    "end_before": "2026-10-01",
+    "source_revision": 1796923743,
+    "source_rows": 290812,
+    "loaded_rows": 290812,
+    "snapshot_sha256": "38297005354e9a94227675cc7170c64e60d88775d40e11aab833bb0e403a6b30",
+    "invalid_amount_fields": 0,
+    "loaded_at": "2026-12-10 22:10:26.042103+00:00",
+    "last_signature": "2026-09-30"
+  },
+  "totals": {
+    "contracts": 290812,
+    "contracts_with_amount": 290812,
+    "contracts_with_reported_payment": 290812,
+    "contracted_cop": "35741648244821.10",
+    "reported_paid_cop": "3044312819254.55"
+  },
+  "monthly": [
+    {
+      "month": "2026-07",
+      "contracts": 103917,
+      "contracts_with_amount": 103917,
+      "contracts_with_reported_payment": 103917,
+      "contracted_cop": "14565336597224.80",
+      "reported_paid_cop": "1586422289345.21"
+    },
+    {
+      "month": "2026-08",
+      "contracts": 98077,
+      "contracts_with_amount": 98077,
+      "contracts_with_reported_payment": 98077,
+      "contracted_cop": "11799100070049.01",
+      "reported_paid_cop": "1001521489877.24"
+    },
+    {
+      "month": "2026-09",
+      "contracts": 88818,
+      "contracts_with_amount": 88818,
+      "contracts_with_reported_payment": 88818,
+      "contracted_cop": "9377211577547.29",
+      "reported_paid_cop": "456369040032.10"
+    }
+  ],
+  "departments_by_value": [
+    {
+      "department": "Distrito Capital de Bogotá",
+      "contracts": 53004,
+      "contracts_with_amount": 53004,
+      "contracts_with_reported_payment": 53004,
+      "contracted_cop": "14579082655293.79",
+      "reported_paid_cop": "891816766240.27"
+    },
+    {
+      "department": "Antioquia",
+      "contracts": 37329,
+      "contracts_with_amount": 37329,
+      "contracts_with_reported_payment": 37329,
+      "contracted_cop": "5954934127877.84",
+      "reported_paid_cop": "760747863458.73"
+    },
+    {
+      "department": "Valle del Cauca",
+      "contracts": 38428,
+      "contracts_with_amount": 38428,
+      "contracts_with_reported_payment": 38428,
+      "contracted_cop": "1913556077915.69",
+      "reported_paid_cop": "34040692998.88"
+    },
+    {
+      "department": "Bolívar",
+      "contracts": 11729,
+      "contracts_with_amount": 11729,
+      "contracts_with_reported_payment": 11729,
+      "contracted_cop": "1339027750991.83",
+      "reported_paid_cop": "31413193895.52"
+    },
+    {
+      "department": "Atlántico",
+      "contracts": 10395,
+      "contracts_with_amount": 10395,
+      "contracts_with_reported_payment": 10395,
+      "contracted_cop": "1254885979742.63",
+      "reported_paid_cop": "30288429258.07"
+    },
+    {
+      "department": "Boyacá",
+      "contracts": 8714,
+      "contracts_with_amount": 8714,
+      "contracts_with_reported_payment": 8714,
+      "contracted_cop": "1143939610570.77",
+      "reported_paid_cop": "117136466709.50"
+    },
+    {
+      "department": "Cundinamarca",
+      "contracts": 14926,
+      "contracts_with_amount": 14926,
+      "contracts_with_reported_payment": 14926,
+      "contracted_cop": "1045819741297.42",
+      "reported_paid_cop": "134005318688.31"
+    },
+    {
+      "department": "Santander",
+      "contracts": 16620,
+      "contracts_with_amount": 16620,
+      "contracts_with_reported_payment": 16620,
+      "contracted_cop": "989524255689.05",
+      "reported_paid_cop": "144122983701.98"
+    },
+    {
+      "department": "Cesar",
+      "contracts": 3688,
+      "contracts_with_amount": 3688,
+      "contracts_with_reported_payment": 3688,
+      "contracted_cop": "615046085748.40",
+      "reported_paid_cop": "15642273387.34"
+    },
+    {
+      "department": "Meta",
+      "contracts": 8764,
+      "contracts_with_amount": 8764,
+      "contracts_with_reported_payment": 8764,
+      "contracted_cop": "556815861347.80",
+      "reported_paid_cop": "86235809439.80"
+    }
+  ],
+  "modalities_by_count": [
+    {
+      "modality": "Contratación directa",
+      "contracts": 235153,
+      "contracts_with_amount": 235153,
+      "contracts_with_reported_payment": 235153,
+      "contracted_cop": "10432873098131.13",
+      "reported_paid_cop": "1455138226889.31"
+    },
+    {
+      "modality": "Contratación régimen especial",
+      "contracts": 34127,
+      "contracts_with_amount": 34127,
+      "contracts_with_reported_payment": 34127,
+      "contracted_cop": "3439491305224.49",
+      "reported_paid_cop": "412290124900.83"
+    },
+    {
+      "modality": "Mínima cuantía",
+      "contracts": 11112,
+      "contracts_with_amount": 11112,
+      "contracts_with_reported_payment": 11112,
+      "contracted_cop": "482910958732.29",
+      "reported_paid_cop": "71173930330.40"
+    },
+    {
+      "modality": "Selección Abreviada de Menor Cuantía",
+      "contracts": 2723,
+      "contracts_with_amount": 2723,
+      "contracts_with_reported_payment": 2723,
+      "contracted_cop": "1459426243963.90",
+      "reported_paid_cop": "152010241622.03"
+    },
+    {
+      "modality": "Contratación Directa (con ofertas)",
+      "contracts": 2180,
+      "contracts_with_amount": 2180,
+      "contracts_with_reported_payment": 2180,
+      "contracted_cop": "4078437475497.24",
+      "reported_paid_cop": "422476916439.11"
+    },
+    {
+      "modality": "Contratación régimen especial (con ofertas)",
+      "contracts": 2040,
+      "contracts_with_amount": 2040,
+      "contracts_with_reported_payment": 2040,
+      "contracted_cop": "2798138454006.79",
+      "reported_paid_cop": "111789826252.19"
+    },
+    {
+      "modality": "Selección abreviada subasta inversa",
+      "contracts": 1992,
+      "contracts_with_amount": 1992,
+      "contracts_with_reported_payment": 1992,
+      "contracted_cop": "1371076801852.37",
+      "reported_paid_cop": "138161099312.34"
+    },
+    {
+      "modality": "Concurso de méritos abierto",
+      "contracts": 602,
+      "contracts_with_amount": 602,
+      "contracts_with_reported_payment": 602,
+      "contracted_cop": "998969063201.08",
+      "reported_paid_cop": "14251954792.12"
+    },
+    {
+      "modality": "Licitación pública",
+      "contracts": 455,
+      "contracts_with_amount": 455,
+      "contracts_with_reported_payment": 455,
+      "contracted_cop": "3931809519291.01",
+      "reported_paid_cop": "231917517395.15"
+    },
+    {
+      "modality": "Licitación pública Obra Publica",
+      "contracts": 373,
+      "contracts_with_amount": 373,
+      "contracts_with_reported_payment": 373,
+      "contracted_cop": "6671231633036.72",
+      "reported_paid_cop": "27709771988.07"
+    },
+    {
+      "modality": "Seleccion Abreviada Menor Cuantia Sin Manifestacion Interes",
+      "contracts": 24,
+      "contracts_with_amount": 24,
+      "contracts_with_reported_payment": 24,
+      "contracted_cop": "57451439451.08",
+      "reported_paid_cop": "7393209333.00"
+    },
+    {
+      "modality": "Enajenación de bienes con sobre cerrado",
+      "contracts": 16,
+      "contracts_with_amount": 16,
+      "contracts_with_reported_payment": 16,
+      "contracted_cop": "18476547589.00",
+      "reported_paid_cop": "0.00"
+    },
+    {
+      "modality": "Enajenación de bienes con subasta",
+      "contracts": 15,
+      "contracts_with_amount": 15,
+      "contracts_with_reported_payment": 15,
+      "contracted_cop": "1355704844.00",
+      "reported_paid_cop": "0.00"
+    }
+  ],
+  "entities_by_value": [
+    {
+      "entity": "INVIAS",
+      "contracts": 72,
+      "contracted_cop": "3845603048709.87"
+    },
+    {
+      "entity": "TRANSMILENIO S.A.",
+      "contracts": 382,
+      "contracted_cop": "1844820379660.45"
+    },
+    {
+      "entity": "FUERZA AEROESPACIAL COLOMBIANA",
+      "contracts": 140,
+      "contracted_cop": "1704327813679.96"
+    },
+    {
+      "entity": "INSTITUTO DE DEPORTES Y RECREACION DE MEDELLIN",
+      "contracts": 2504,
+      "contracted_cop": "1490181837622.51"
+    },
+    {
+      "entity": "DISTRITO ESPECIAL DE CIENCIA TECNOLOGIA E INNOVACION DE MEDELLIN",
+      "contracts": 401,
+      "contracted_cop": "1297379852799.00"
+    },
+    {
+      "entity": "(Secretaría Distrital de Integración Social)",
+      "contracts": 7314,
+      "contracted_cop": "732593857727.00"
+    },
+    {
+      "entity": "Agencia Nacional De Infraestructura - ANI",
+      "contracts": 182,
+      "contracted_cop": "694545535910.00"
+    },
+    {
+      "entity": "GOBERNACIÓN DE BOLÍVAR//",
+      "contracts": 1775,
+      "contracted_cop": "588740527002.48"
+    },
+    {
+      "entity": "ALCALDÍA MUNICIPAL DE TIPACOQUE",
+      "contracts": 2,
+      "contracted_cop": "431580019751.47"
+    },
+    {
+      "entity": "DEPARTAMENTO DE ANTIOQUIA//",
+      "contracts": 500,
+      "contracted_cop": "330637264608.96"
+    },
+    {
+      "entity": "ALCALDÍA DEL DISTRITO TURÍSTICO Y CULTURAL DE CARTAGENA DE INDIAS",
+      "contracts": 3929,
+      "contracted_cop": "326462103643.80"
+    },
+    {
+      "entity": "DISTRITO ESPECIAL INDUSTRIAL Y PORTUARIO DE BARRANQUILLA",
+      "contracts": 4183,
+      "contracted_cop": "290228741712.25"
+    },
+    {
+      "entity": "ALCALDIA DE SANTO TOMAS; ATLANTICO",
+      "contracts": 123,
+      "contracted_cop": "284141409171.00"
+    },
+    {
+      "entity": "GOBERNACIÓN DE BOYACÁ",
+      "contracts": 838,
+      "contracted_cop": "281645692976.02"
+    },
+    {
+      "entity": "DEPARTAMENTO DE CORDOBA",
+      "contracts": 370,
+      "contracted_cop": "262381639013.30"
+    },
+    {
+      "entity": "DEPARTAMENTO DE SANTANDER",
+      "contracts": 1514,
+      "contracted_cop": "247186999380.33"
+    },
+    {
+      "entity": "AGENCIA LOGISTICA DE LAS FUERZAS MILITARES",
+      "contracts": 127,
+      "contracted_cop": "244987332934.18"
+    },
+    {
+      "entity": "CVC",
+      "contracts": 709,
+      "contracted_cop": "213896683490.71"
+    },
+    {
+      "entity": "UNP",
+      "contracts": 176,
+      "contracted_cop": "198966675969.67"
+    },
+    {
+      "entity": "Gobernación Norte de Santander*",
+      "contracts": 581,
+      "contracted_cop": "184665301039.81"
+    },
+    {
+      "entity": "EMPRESA DE DESARROLLO URBANO DE MEDELLIN",
+      "contracts": 320,
+      "contracted_cop": "181897060573.00"
+    },
+    {
+      "entity": "HOSPITAL UNIVERSITARIO SAN JUAN DE DIOS Y MATERNO INFANTIL",
+      "contracts": 44,
+      "contracted_cop": "181891860631.00"
+    },
+    {
+      "entity": "MUNICIPIO DE BUCARAMANGA",
+      "contracts": 2633,
+      "contracted_cop": "180299601222.54"
+    },
+    {
+      "entity": "MUNICIPIO DE PEREIRA- OFICIAL",
+      "contracts": 3163,
+      "contracted_cop": "168190027108.00"
+    },
+    {
+      "entity": "INSTITUCIÓN UNIVERSITARIA ITM",
+      "contracts": 8122,
+      "contracted_cop": "166493109422.00"
+    }
+  ]
+}

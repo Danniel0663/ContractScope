@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "109e6aeb14a9531db0e9",
+  "position": {
+    "x": 650,
+    "y": 112,
+    "z": 1770,
+    "width": 286,
+    "height": 122,
+    "tabOrder": 1770
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Contratación"
+                    }
+                  },
+                  "Property": "Valor pagado informado (COP)"
+                }
+              },
+              "queryRef": "Contratación.Valor pagado informado (COP)",
+              "nativeQueryRef": "Valor pagado informado (COP)",
+              "active": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "c779616a26f25cbd978a",
+  "position": {
+    "x": 24,
+    "y": 16,
+    "z": 184,
+    "width": 1224,
+    "height": 88,
+    "tabOrder": 184
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "ContractScope | Contratación pública",
+                    "textStyle": {
+                      "fontSize": "26pt",
+                      "fontWeight": "bold",
+                      "color": "#154B56"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "SECOP II · Firmas registradas del 2026-07-01 a 2026-09-30 · Montos informados en COP.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#365664"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

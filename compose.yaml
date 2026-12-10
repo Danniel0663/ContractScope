@@ -1,0 +1,64 @@
+services:
+  db:
+    image: postgres:17.12-bookworm
+    environment: &database-env
+      POSTGRES_USER: ${POSTGRES_USER:-contractscope}
+      POSTGRES_DB: ${POSTGRES_DB:-contractscope}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Configure .env first}
+    ports: ["127.0.0.1:${CS_DB_PORT:-15433}:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./sql/00_airflow.sql:/docker-entrypoint-initdb.d/00_airflow.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  api:
+    build: .
+    environment: &app-env
+      <<: *database-env
+      CS_DB_HOST: db
+      CS_DB_PORT: "5432"
+    ports: ["127.0.0.1:${CS_API_PORT:-8001}:8000"]
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=3).close()"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+  airflow:
+    build:
+      context: .
+      dockerfile: Dockerfile.airflow
+    environment:
+      <<: *app-env
+      CS_START: ${CS_START:-2026-07-01}
+      CS_END: ${CS_END:-2026-10-01}
+      SOCRATA_APP_TOKEN: ${SOCRATA_APP_TOKEN:-}
+      AIRFLOW_ADMIN_PASSWORD: ${AIRFLOW_ADMIN_PASSWORD:?Configure .env first}
+      AIRFLOW__API_AUTH__JWT_SECRET: ${AIRFLOW_JWT_SECRET:?Configure .env first}
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "true"
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__CORE__PARALLELISM: "2"
+      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_PASSWORDS_FILE: /opt/airflow/admin_passwords.json
+      AIRFLOW__CORE__EXECUTION_API_SERVER_URL: http://localhost:8080/execution/
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN_CMD: python -m contractscope.airflow_config dsn
+    command: ["bash", "-ec", "python -m contractscope.airflow_config password-file && exec airflow standalone"]
+    ports: ["127.0.0.1:${CS_AIRFLOW_PORT:-8082}:8080"]
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import json; from urllib.request import urlopen; status = json.load(urlopen('http://127.0.0.1:8080/api/v2/monitor/health', timeout=3)); assert all(status[key]['status'] == 'healthy' for key in ('metadatabase', 'scheduler', 'dag_processor'))"]
+      interval: 6s
+      timeout: 4s
+      retries: 35
+    volumes:
+      - airflow-logs:/opt/airflow/logs
+volumes:
+  pgdata:
+  airflow-logs:

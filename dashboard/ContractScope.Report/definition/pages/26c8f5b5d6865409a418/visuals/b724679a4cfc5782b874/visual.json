@@ -1,0 +1,107 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "b724679a4cfc5782b874",
+  "position": {
+    "x": 690,
+    "y": 112,
+    "z": 1810,
+    "width": 560,
+    "height": 560,
+    "tabOrder": 1810
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Entidades"
+                    }
+                  },
+                  "Property": "Contratos"
+                }
+              },
+              "queryRef": "Entidades.Contratos",
+              "nativeQueryRef": "Contratos",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Entidades"
+                    }
+                  },
+                  "Property": "Valor del contrato COP"
+                }
+              },
+              "queryRef": "Entidades.Valor del contrato COP",
+              "nativeQueryRef": "Valor del contrato COP",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Entidades"
+                    }
+                  },
+                  "Property": "Entidad"
+                }
+              },
+              "queryRef": "Entidades.Entidad",
+              "nativeQueryRef": "Entidad",
+              "active": true
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Entidades"
+                  }
+                },
+                "Property": "Valor del contrato COP"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Importes y volumen'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

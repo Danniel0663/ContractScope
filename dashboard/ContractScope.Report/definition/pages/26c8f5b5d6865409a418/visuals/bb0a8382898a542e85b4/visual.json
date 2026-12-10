@@ -1,0 +1,48 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "bb0a8382898a542e85b4",
+  "position": {
+    "x": 24,
+    "y": 16,
+    "z": 184,
+    "width": 1224,
+    "height": 88,
+    "tabOrder": 184
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Entidades contratantes",
+                    "textStyle": {
+                      "fontSize": "26pt",
+                      "fontWeight": "bold",
+                      "color": "#154B56"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Clasificación por valor de contrato reportado. Los importes describen el registro y su corte.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#365664"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
