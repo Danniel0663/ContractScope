@@ -4,7 +4,7 @@ const compact = new Intl.NumberFormat('es-CO', { notation: 'compact', maximumFra
 const money = new Intl.NumberFormat('es-CO', { style: 'currency', currency: sales ? 'GBP' : 'COP', maximumFractionDigits: sales ? 2 : 0 });
 const nav = document.querySelector('#views'), report = document.querySelector('#report');
 let section = 0, filter = '', data;
-const titles = sales ? ['Ventas', 'Clientes RFM', 'Pronóstico'] : ['Resumen', 'Departamentos', 'Modalidades', 'Entidades'];
+const titles = sales ? ['Ventas', 'Clientes RFM', 'Pronóstico'] : ['Resumen', 'Departamentos', 'Modalidades', 'Entidades', 'Canalización'];
 const net = 'Ventas netas GBP', amount = 'Valor del contrato COP', paid = 'Valor pagado informado COP';
 const column = (row, key) => Number(row[key] ?? 0);
 const sum = (rows, key) => rows.reduce((total, row) => total + column(row, key), 0);
@@ -137,9 +137,41 @@ function contractView(){
       columns(panel('Valor contratado por mes',trend(monthly,'Mes',amount)),panel('Contratos firmados por mes',bars(monthly,'Mes','Contratos',n))),
       panel('Detalle mensual',table(monthly,keys,{[amount]:money,[paid]:money})));return;
   }
+  if(section===4){
+    pipelineView();
+    return;
+  }
   const key=['','Departamento','Modalidad','Entidad'][section], metric=section===2?'Contratos':amount, format=section===2?n:money;
   const rows=group(section===3?data.Entidades:source,key,metric).sort((a,b)=>b[metric]-a[metric]);
   report.append(tools(rows,[key,metric]),panel('Diez principales por '+(section===2?'número de contratos':'valor contratado'),bars(rows.slice(0,10),key,metric,format)),panel('Desglose completo',table(rows,[key,metric],{[metric]:format})));
+}
+function pipelineView(){
+  const evidence = data['Verificación'];
+  const phases = element('ol');
+  for (const [title, description] of [
+    ['SECOP II', 'Consulta por fecha de firma y recorre los contratos en orden de identificador.'],
+    ['Airflow', 'Valida el conteo y la revisión del origen. Reintenta si cambian durante la lectura.'],
+    ['PostgreSQL', 'Reconcilia las filas y sustituye la instantánea dentro de una transacción.'],
+    ['FastAPI y Power BI', 'La API consulta la instantánea activa. El informe publica los agregados del corte.'],
+  ]) {
+    const item = element('li');
+    item.append(element('strong', title), element('p', description));
+    phases.append(item);
+  }
+  const details = element('div');
+  details.append(cards([
+    ['Filas en el origen', n.format(evidence.source_rows)],
+    ['Filas cargadas', n.format(evidence.loaded_rows)],
+    ['Importes inválidos', n.format(evidence.invalid_amount_fields)],
+  ]));
+  details.append(element('p', 'Firmas del ' + evidence.start_on + ' al ' + evidence.last_signature + ' · Revisión ' + evidence.source_revision));
+  const hash = element('p', 'SHA-256 ' + evidence.snapshot_sha256);
+  hash.style.overflowWrap = 'anywhere';
+  details.append(hash);
+  const link = element('a', 'Metodología y evidencia de las ejecuciones ↗');
+  link.href = 'https://github.com/Danniel0663/ContractScope/blob/main/docs/VERIFICATION.md';
+  details.append(link);
+  report.append(panel('Ejecución del corte publicado', details), panel('De la fuente al informe', phases));
 }
 function render(){
   report.replaceChildren();nav.querySelectorAll('button').forEach((button,i)=>button.setAttribute('aria-pressed',String(i===section)));

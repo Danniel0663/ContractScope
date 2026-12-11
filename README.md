@@ -8,7 +8,7 @@ Airflow orquesta la extracción y reconciliación de contratos. PostgreSQL conse
 
 **[Abrir demo pública](https://danniel0663.github.io/ContractScope/)** · Sin registro
 
-En el navegador puedes filtrar por departamento, comparar modalidades y entidades, y descargar resultados agregados en CSV. El [informe original](dashboard/ContractScope.pbip) abre en Power BI Desktop. El [registro de verificación](docs/VERIFICATION.md) muestra cómo reproducir la canalización de Airflow, consultar los contratos individuales mediante FastAPI y verificar los datos en PostgreSQL.
+En el navegador puedes filtrar por departamento, comparar modalidades y entidades, descargar resultados agregados en CSV y revisar la conciliación del corte en la pestaña **Canalización**. El [informe original](dashboard/ContractScope.pbip) abre en Power BI Desktop. El [registro de verificación](docs/VERIFICATION.md) muestra cómo reproducir la canalización de Airflow, consultar los contratos individuales mediante FastAPI y verificar los datos en PostgreSQL.
 
 ![Panel de resumen de ContractScope en Power BI](dashboard/preview.jpg)
 

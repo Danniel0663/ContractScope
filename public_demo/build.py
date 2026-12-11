@@ -25,6 +25,11 @@ def main():
         snapshot[name] = [dict(zip(columns, row, strict=True)) for row in rows]
     if snapshot.keys() != TABLES:
         raise ValueError("Unexpected dataset schema.")
+    audit = json.loads((ROOT / "reports/snapshot.json").read_text(encoding="utf-8"))["snapshot"]
+    snapshot["Verificación"] = {key: audit[key] for key in (
+        "start_on", "last_signature", "source_revision", "source_rows", "loaded_rows",
+        "snapshot_sha256", "invalid_amount_fields", "loaded_at",
+    )}
     OUT.mkdir(exist_ok=True)
     for filename in ("index.html", "report.css", "report.js"):
         shutil.copyfile(ROOT / "public_demo" / filename, OUT / filename)
